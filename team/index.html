@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team · Cognition</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Geist+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="team.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" aria-label="Cognition home"><img src="assets/brand-ring.svg" alt="" width="20" height="32"><span>Cognition</span></a>
+  <p class="ws">Example workspace</p>
+  <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<div class="app">
+  <nav class="side" id="nav" aria-label="Workspace">
+    <a href="#">Overview</a><a href="#">Agents</a><a href="#">Keys</a><a href="#">Memory</a><a href="#">Inbox</a><a href="#">Evidence</a>
+    <a href="#" aria-current="page">Team</a>
+    <a href="#">Workspace</a><a href="#">Settings</a><a href="#">Support</a>
+  </nav>
+
+  <main class="content">
+    <div class="heading">
+      <h1>Bring the team into one workspace.</h1>
+      <p>People, permissions and approved shared knowledge stay together.</p>
+    </div>
+
+    <section class="status" aria-label="Team summary">
+      <h2>8 active members</h2>
+      <p>Owner: Alex Morgan. Member counts are illustrative.</p>
+    </section>
+
+    <div class="actions">
+      <a class="btn primary" href="#">Invite teammate</a>
+      <a class="btn" href="#">View shared library</a>
+    </div>
+
+    <ul class="members" aria-label="Members">
+      <li class="item">
+        <div class="who"><p class="name">Alex Morgan</p><p class="meta">Owner · Active</p></div>
+        <a class="btn" href="#" aria-label="Open workspace settings">Workspace settings</a>
+      </li>
+      <li class="item">
+        <div class="who"><p class="name">Example teammate</p><p class="meta">Member · Active</p></div>
+        <a class="btn" href="#" aria-label="Manage access for Example teammate">Manage access</a>
+      </li>
+    </ul>
+
+    <section class="note">
+      <h2>Access is intentional</h2>
+      <p>An invitation does not grant ownership. Show the role before sending it.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+  var m=document.querySelector(".menu"), n=document.getElementById("nav");
+  m.addEventListener("click",function(){var o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)});
+</script>
+</body>
+</html>

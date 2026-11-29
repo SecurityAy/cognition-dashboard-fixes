@@ -1,0 +1,18 @@
+/* Team page. Figma: P07 / Team (6:1721), Responsive / Mobile/Team (79:3972). Shell lives in ../shared/base.css */
+.status{display:none}
+.members{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:var(--card-gap);padding:var(--card-gap);background:var(--panel);border:var(--bw) solid var(--border)}
+.who{min-width:0}
+.name{font-size:16px}
+.meta{font-size:13px;color:var(--slate)}
+.note{display:flex;flex-direction:column;gap:var(--card-gap);padding:var(--card-pad);background:var(--lift);border:var(--bw) solid var(--border)}
+.note h2{font-size:20px;font-weight:600;line-height:1.15;letter-spacing:-.035em}
+.note p{font-size:15px;color:var(--slate)}
+@media (max-width:767px){
+  .status{display:flex;flex-direction:column;gap:8px;padding:var(--card-pad);background:var(--panel);border:var(--bw) solid var(--border)}
+  .status h2{font-size:16px;font-weight:600;line-height:24px}
+  .item{flex-direction:column;align-items:stretch;gap:8px;padding:var(--card-pad)}
+  .name{font-weight:600}
+  .meta{font-size:14px;line-height:20px}
+  .item .btn{width:100%;font-weight:600;font-size:16px}
+}

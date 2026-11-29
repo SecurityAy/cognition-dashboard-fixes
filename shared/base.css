@@ -1,0 +1,67 @@
+/* Shared shell for the dashboard fixes. Tokens mirror the Figma variables. */
+:root{
+  --ink:#f9f9f9; --panel:#fff; --lift:#f7f7f7; --fog:#f0f0f0;
+  --slate:#696969; --paper:#121212; --paper-dark:#fafafa;
+  --border:rgba(0,0,0,.08); --bw:1px;
+  --card-gap:16px; --card-pad:20px; --section:40px;
+  --control:36px;
+  --font:"Nunito",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.5 var(--font)}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+
+/* header: 64px, one rule */
+.top{height:64px;display:flex;align-items:center;justify-content:space-between;gap:var(--card-gap);padding:0 max(var(--section),env(safe-area-inset-right,0px)) 0 max(var(--section),env(safe-area-inset-left,0px));background:var(--panel);border-bottom:var(--bw) solid var(--border)}
+.brand{display:flex;align-items:center;gap:var(--card-gap);font-weight:600;font-size:20px;line-height:1.15;letter-spacing:-.035em}
+.brand img{display:block;width:20px;height:auto}
+.ws{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;color:var(--slate)}
+.btn.menu{display:none}
+
+/* buttons: Cognition / Button. 36px on desktop, 44px touch target below 1024px */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:var(--control);padding:0 var(--card-gap);background:var(--panel);color:var(--paper);border:var(--bw) solid var(--border);font:400 15px/1.5 var(--font);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--lift)}
+.btn.primary{background:var(--paper);color:var(--paper-dark);border-color:var(--paper)}
+.btn.primary:hover{background:#2a2a2a}
+
+.app{display:flex;align-items:stretch;min-height:calc(100vh - 64px)}
+.side{flex:none;width:220px;min-height:916px;display:flex;flex-direction:column;gap:var(--card-gap);padding:32px var(--card-pad) 0;background:var(--panel);border-right:var(--bw) solid var(--border)}
+.side a{display:flex;align-items:center;height:40px;padding:0 12px;font-size:15px}
+.side a:hover{background:var(--lift)}
+.side a[aria-current="page"]{background:var(--fog)}
+
+.content{flex:1;min-width:0;display:flex;flex-direction:column;gap:24px;padding:32px var(--section);max-width:1220px}
+.heading{display:flex;flex-direction:column;gap:8px}
+h1{font-size:32px;font-weight:600;line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+.heading p{color:var(--slate)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--card-gap)}
+.card{background:var(--panel);border:var(--bw) solid var(--border);padding:var(--card-pad)}
+.card h2{font-size:24px;font-weight:600;line-height:1.15;letter-spacing:-.035em}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;font-size:13px;line-height:1;white-space:nowrap;border:var(--bw) solid var(--border);background:var(--panel);color:var(--paper)}
+
+@media (max-width:1023px){
+  :root{--control:44px;--section:20px}
+  .top{padding-top:12px;padding-bottom:12px;height:auto;min-height:68px}
+  .ws{display:none}
+  .btn.menu{display:inline-flex;min-width:80px;font-weight:600;font-size:16px}
+  .brand{font-size:16px;line-height:1.5;gap:8px;letter-spacing:0}
+  .brand img{width:24px}
+  .app{flex-direction:column}
+  .side{display:none;width:100%;min-height:0;padding:8px var(--section) 16px;gap:0;border-right:0;border-bottom:var(--bw) solid var(--border)}
+  .side.open{display:flex}
+  .side a{height:48px}
+  .content{width:100%;padding:24px var(--section)}
+}
+@media (max-width:767px){
+  .content{gap:var(--card-gap)}
+  h1{font-size:28px;line-height:36px}
+  .heading p{font-size:14px;line-height:20px}
+  .actions{flex-direction:column}
+  .actions .btn{width:100%;font-weight:600;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
