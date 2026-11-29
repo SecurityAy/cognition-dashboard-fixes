@@ -33,28 +33,57 @@
       <div class="card metric"><p class="label">Pending review</p><p class="num">02</p><p class="label">Nothing saved without approval</p></div>
     </section>
 
+    <section class="card next">
+      <h2>Make your next session better</h2>
+      <p class="lead">You connected an agent. Teach it one workflow worth remembering.</p>
+      <div class="actions"><a class="btn primary" href="#">Create a skill</a><a class="btn" href="#">Review inbox</a></div>
+    </section>
+
+    <div class="pair">
+      <section class="card list" aria-labelledby="rem-h">
+        <div class="value-head"><h2 id="rem-h">What Cognition remembered</h2><span class="chip">Sample data</span></div>
+        <ul class="rows">
+          <li class="vrow2"><div class="vname"><p>Component library preference</p><p class="label">Personal · Version 1 · Approved Nov 24, 2026</p></div></li>
+        </ul>
+        <p class="label">1 saved memory. Nothing is saved without your approval.</p>
+        <div class="actions"><a class="btn" href="#">View all memory</a></div>
+      </section>
+      <section class="card list" id="reuse" aria-labelledby="reuse-h">
+        <div class="value-head"><h2 id="reuse-h">What an agent reused</h2><span class="chip">Sample data</span></div>
+        <ul class="rows reuse-rows">
+          <li class="vrow2"><div class="vname"><p>Component library preference</p><p class="label">Used by Codex · Nov 29, 2026, 09:12</p></div></li>
+          <li class="vrow2"><div class="vname"><p>Component library preference</p><p class="label">Used by Claude Code · Nov 28, 2026, 17:40</p></div></li>
+        </ul>
+        <div class="reuse-empty" hidden>
+          <p class="state-title">Not measured yet</p>
+          <p class="label">Reuse appears here when a connected agent recalls an approved memory. Nothing has been recorded.</p>
+        </div>
+        <div class="actions"><a class="btn" href="#">Open Evidence</a></div>
+      </section>
+    </div>
+
     <section class="card value" aria-labelledby="value-h">
       <div class="value-head">
         <h2 id="value-h">Where Cognition pays off</h2>
         <span class="chip">Sample data</span>
       </div>
-      <p class="lead">Your agents started 12 sessions with a lesson you approved. Time saved is not measured yet.</p>
+      <p class="lead">Only figures we already record are shown. Anything we cannot measure says so.</p>
       <ul class="rows">
         <li class="vrow">
-          <div class="vname"><p>Approved lessons in use</p><p class="label">Lessons you approved that connected agents can read now.</p></div>
+          <div class="vname"><p>Connected agents</p><p class="label">Hosts seen sending verified activity.</p></div>
           <p class="vnum">1</p><span class="chip basis measured">Measured</span>
         </li>
         <li class="vrow">
-          <div class="vname"><p>Sessions that started with a lesson</p><p class="label">Agent sessions in the last 30 days that recalled an approved lesson.</p></div>
-          <p class="vnum">12</p><span class="chip basis measured">Measured</span>
-        </li>
-        <li class="vrow">
-          <div class="vname"><p>Repeat corrections avoided</p><p class="label">Estimated from recalled lessons that match an earlier correction. Not a measured saving.</p></div>
-          <p class="vnum">~9</p><span class="chip basis">Estimated</span>
+          <div class="vname"><p>Saved memories</p><p class="label">Memories you approved and agents can read now.</p></div>
+          <p class="vnum">1</p><span class="chip basis measured">Measured</span>
         </li>
         <li class="vrow">
           <div class="vname"><p>Recorded usage</p><p class="label">Tokens recorded across connected agents, last 30 days.</p></div>
           <p class="vnum">646.4M</p><span class="chip basis measured">Measured</span>
+        </li>
+        <li class="vrow">
+          <div class="vname"><p>Reported credits</p><p class="label">Credits reported in this period. None were reported.</p></div>
+          <p class="vnum">0</p><span class="chip basis measured">Measured</span>
         </li>
         <li class="vrow">
           <div class="vname"><p>Time saved</p><p class="label">Needs a baseline. Without one this would be a guess, so it is not shown.</p></div>
@@ -74,12 +103,6 @@
       <p class="label">Sample data. Days with no recorded activity are empty, not errors.</p>
     </section>
 
-    <section class="card next">
-      <h2>Make your next session better</h2>
-      <p class="lead">You connected an agent. Teach it one workflow worth remembering.</p>
-      <div class="actions"><a class="btn primary" href="#">Create a skill</a><a class="btn" href="#">Review inbox</a></div>
-    </section>
-
     <ul class="activity" aria-label="Recent activity">
       <li class="item"><div class="who"><p class="name">Codex connected to Example workspace</p><p class="label">Fresh activity received</p></div><a class="btn" href="#" aria-label="Open Codex connection">Open</a></li>
       <li class="item"><div class="who"><p class="name">Component library preference approved</p><p class="label">Personal · Version 1</p></div><a class="btn" href="#" aria-label="Open approved preference">Open</a></li>
@@ -92,6 +115,7 @@
   var m=document.querySelector(".menu"), n=document.getElementById("nav");
   m.addEventListener("click",function(){var o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)});
   /* sample data: quiet for three weeks, then activity builds and peaks */
+  if(location.hash==="#reuse-empty"){document.querySelector(".reuse-rows").hidden=true;document.querySelector(".reuse-empty").hidden=false;document.querySelector("#reuse .chip").hidden=true}
   var d=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,6,22,30,64,100,26,18], bars=document.getElementById("bars"), h="";
   d.forEach(function(v){h+='<i class="'+(v?'':'z')+'" style="--h:'+v+'%"></i>'});
   bars.innerHTML=h;

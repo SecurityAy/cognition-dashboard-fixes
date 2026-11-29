@@ -17,6 +17,12 @@
 .basis.measured{background:var(--paper);color:var(--paper-dark);border-color:var(--paper)}
 .basis.unmeasured{border-style:dashed;border-color:var(--slate);background:transparent}
 
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--card-gap)}
+.list{display:flex;flex-direction:column;gap:var(--card-gap)}
+.vrow2{padding:14px 0;border-bottom:var(--bw) solid var(--border)}
+.vrow2 .vname p:first-child{font-size:16px}
+.state-title{font-size:16px;font-weight:600}
+.reuse-empty{display:flex;flex-direction:column;gap:8px;padding:var(--card-pad);background:var(--lift);border:var(--bw) dashed var(--slate)}
 .bars{height:140px;display:grid;grid-template-columns:repeat(30,minmax(0,1fr));align-items:end;gap:4px;border-bottom:var(--bw) solid var(--paper)}
 .bars i{display:block;height:var(--h);min-height:1px;background:var(--paper)}
 .bars i.z{height:1px;background:var(--border)}
@@ -31,6 +37,8 @@
   .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:767px){
+  .pair{grid-template-columns:1fr}
+  .list .actions .btn{width:100%}
   .metrics{grid-template-columns:1fr}
   .num{font-size:32px}
   .card h2{font-size:20px}
