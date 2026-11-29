@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evidence · Cognition</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Geist+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="evidence.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" aria-label="Cognition home"><img src="assets/brand-ring.svg" alt="" width="20" height="32"><span>Cognition</span></a>
+  <p class="ws">Example workspace</p>
+  <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<div class="app">
+  <nav class="side" id="nav" aria-label="Workspace">
+    <a href="#">Overview</a><a href="#">Agents</a><a href="#">Keys</a><a href="#">Memory</a><a href="#">Inbox</a>
+    <a href="#" aria-current="page">Evidence</a>
+    <a href="#">Team</a><a href="#">Workspace</a><a href="#">Settings</a><a href="#">Support</a>
+  </nav>
+
+  <main class="content" id="main">
+    <div class="heading">
+      <h1>What the record can prove.</h1>
+      <p>Every result says what happened, when, and where the evidence came from.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Evidence type">
+      <button class="btn tab" role="tab" id="t-measured" aria-controls="p-measured" aria-selected="true" type="button">Measured</button>
+      <button class="btn tab" role="tab" id="t-estimated" aria-controls="p-estimated" aria-selected="false" tabindex="-1" type="button">Estimated</button>
+      <button class="btn tab" role="tab" id="t-usage" aria-controls="p-usage" aria-selected="false" tabindex="-1" type="button">Usage</button>
+      <button class="btn tab" role="tab" id="t-quality" aria-controls="p-quality" aria-selected="false" tabindex="-1" type="button">Quality</button>
+      <button class="btn tab" role="tab" id="t-review" aria-controls="p-review" aria-selected="false" tabindex="-1" type="button">Review</button>
+      <button class="btn tab" role="tab" id="t-readiness" aria-controls="p-readiness" aria-selected="false" tabindex="-1" type="button">Readiness</button>
+    </div>
+
+    <!-- Measured -->
+    <section class="panel" id="p-measured" role="tabpanel" aria-labelledby="t-measured">
+      <article class="card result has-data">
+        <div class="rhead"><h2>18 of 20 evaluation runs passed · 90%</h2><span class="chip basis measured">Measured</span></div>
+        <dl class="facts">
+          <dt>What happened</dt><dd>The skill “Reuse the existing component library” (version 1) was tried on 20 isolated UI tasks. 18 passed and 2 failed: one added an unnecessary new component, one failed keyboard navigation.</dd>
+          <dt>When</dt><dd>November 17–23, 2026 · America/Los_Angeles</dd>
+          <dt>Where it came from</dt><dd>SAMPLE-EVAL-001. A synthetic evaluation fixture made for this prototype, not production telemetry. All 20 attempts are kept; no retries or excluded results.</dd>
+        </dl>
+        <p class="limits"><strong>What this proves.</strong> An observed pass rate on this task set. There is no comparison group, so it does not show improvement, time saved or money saved.</p>
+        <div class="actions"><a class="btn" href="#">View source receipt</a></div>
+      </article>
+      <div class="card empty no-data" role="status">
+        <h2>No evidence yet</h2>
+        <p class="lead">A saved skill or a recorded reuse is not a measured result. Verified results appear here with what happened, when, and the receipt they came from.</p>
+        <div class="actions"><a class="btn" href="#">View recorded usage</a></div>
+      </div>
+    </section>
+
+    <!-- Estimated -->
+    <section class="panel" id="p-estimated" role="tabpanel" aria-labelledby="t-estimated" hidden>
+      <div class="card empty" role="status">
+        <h2>No evidence yet</h2>
+        <p class="lead">No estimates have been made. An estimate will say how it was worked out and stay separate from measured results.</p>
+        <div class="actions"><a class="btn" href="#">How estimates work</a></div>
+      </div>
+    </section>
+
+    <!-- Usage -->
+    <section class="panel" id="p-usage" role="tabpanel" aria-labelledby="t-usage" hidden>
+      <article class="card result has-data">
+        <div class="rhead"><h2>646.4M tokens recorded</h2><span class="chip basis">Usage count</span></div>
+        <dl class="facts">
+          <dt>What happened</dt><dd>Connected agents recorded 646.4M tokens of activity in this workspace. No credits were reported.</dd>
+          <dt>When</dt><dd>Last 30 days, to November 29, 2026</dd>
+          <dt>Where it came from</dt><dd>Recorded by the connected agent (1 host) through authenticated activity. Counted by Cognition, not self-reported.</dd>
+        </dl>
+        <p class="limits"><strong>What this proves.</strong> That agents were active. A usage count is not a productivity gain.</p>
+        <div class="actions"><a class="btn" href="#">View source receipt</a></div>
+      </article>
+      <div class="card empty no-data" role="status">
+        <h2>No evidence yet</h2>
+        <p class="lead">No usage has been recorded. Connect an agent and run a session; counts appear here with the agent they came from.</p>
+        <div class="actions"><a class="btn primary" href="#">Connect an agent</a></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-quality" role="tabpanel" aria-labelledby="t-quality" hidden>
+      <div class="card empty" role="status"><h2>No evidence yet</h2><p class="lead">No quality checks have run. Results will show which checks ran, when, and on what.</p><div class="actions"><a class="btn" href="#">View recorded usage</a></div></div>
+    </section>
+    <section class="panel" id="p-review" role="tabpanel" aria-labelledby="t-review" hidden>
+      <div class="card empty" role="status"><h2>No evidence yet</h2><p class="lead">Nothing has been reviewed. Reviews will show who decided, when, and what they looked at.</p><div class="actions"><a class="btn" href="#">Review inbox</a></div></div>
+    </section>
+    <section class="panel" id="p-readiness" role="tabpanel" aria-labelledby="t-readiness" hidden>
+      <div class="card empty" role="status"><h2>No evidence yet</h2><p class="lead">Readiness checks have not run. They will list what is ready, what is missing, and why.</p><div class="actions"><a class="btn" href="#">View recorded usage</a></div></div>
+    </section>
+
+    <section class="note">
+      <h2>Every claim has a source</h2>
+      <p>Show the time window, method and evidence behind a result. Keep missing or unverified values explicit.</p>
+    </section>
+
+    <div class="preview" aria-label="Preview state">
+      <p class="label">Preview</p>
+      <div class="seg">
+        <button class="btn" type="button" id="s-data" aria-pressed="true">Sample results</button>
+        <button class="btn" type="button" id="s-empty" aria-pressed="false">No evidence yet</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  var m=document.querySelector(".menu"), n=document.getElementById("nav");
+  m.addEventListener("click",function(){var o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)});
+
+  var tabs=[].slice.call(document.querySelectorAll(".tab"));
+  function pick(t,focus){
+    tabs.forEach(function(x){
+      var on=x===t; x.setAttribute("aria-selected",on); x.tabIndex=on?0:-1; x.classList.toggle("primary",on);
+      document.getElementById(x.getAttribute("aria-controls")).hidden=!on;
+    });
+    if(focus) t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){pick(t)});
+    t.addEventListener("keydown",function(e){
+      var k=e.key, j=k==="ArrowRight"?i+1:k==="ArrowLeft"?i-1:k==="Home"?0:k==="End"?tabs.length-1:-1;
+      if(j<0) return; e.preventDefault(); pick(tabs[(j+tabs.length)%tabs.length],true);
+    });
+  });
+  pick(tabs[0]);
+
+  /* preview switch between sample results and the empty state */
+  var main=document.getElementById("main"), sd=document.getElementById("s-data"), se=document.getElementById("s-empty");
+  function state(empty){main.classList.toggle("is-empty",empty);sd.setAttribute("aria-pressed",!empty);se.setAttribute("aria-pressed",empty)}
+  sd.onclick=function(){state(false)}; se.onclick=function(){state(true)};
+  if(location.hash==="#empty") state(true);
+</script>
+</body>
+</html>

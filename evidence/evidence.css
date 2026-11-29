@@ -1,0 +1,48 @@
+/* Evidence. Figma: P06 / Evidence (6:1533), P06M measured result (40:1526), P06MR source receipt (40:1563),
+   Responsive / Mobile/Evidence (79:3937). Every result answers: what happened, when, where it came from. */
+.tabs{display:flex;flex-wrap:wrap;gap:var(--card-gap)}
+.tab[aria-selected="false"]{background:var(--panel);color:var(--paper)}
+.panel{display:flex;flex-direction:column;gap:var(--card-gap)}
+
+.result{display:flex;flex-direction:column;gap:var(--card-gap)}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rhead h2{font-size:28px;line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+.basis.measured{background:var(--paper);color:var(--paper-dark);border-color:var(--paper)}
+.facts{display:grid;grid-template-columns:160px minmax(0,1fr);gap:0;border-top:var(--bw) solid var(--border)}
+.facts dt,.facts dd{padding:14px 0;border-bottom:var(--bw) solid var(--border)}
+.facts dt{font-size:13px;font-weight:600;color:var(--slate);letter-spacing:.04em;text-transform:uppercase;padding-right:var(--card-gap)}
+.facts dd{font-size:16px}
+.limits{padding:var(--card-gap);background:var(--lift);border:var(--bw) solid var(--border);font-size:15px;color:var(--slate)}
+.limits strong{color:var(--paper);font-weight:600}
+
+.empty{display:flex;flex-direction:column;gap:var(--card-gap)}
+.empty h2{font-size:28px;line-height:1.15;letter-spacing:-.035em}
+.lead{font-size:18px;color:var(--slate);max-width:62ch}
+.no-data{display:none}
+.is-empty .has-data{display:none}
+.is-empty .no-data{display:flex}
+
+.note{display:flex;flex-direction:column;gap:var(--card-gap);padding:var(--card-pad);background:var(--lift);border:var(--bw) solid var(--border)}
+.note h2{font-size:20px;font-weight:600;line-height:1.15;letter-spacing:-.035em}
+.note p{font-size:15px;color:var(--slate)}
+
+.preview{display:flex;align-items:center;gap:var(--card-gap);flex-wrap:wrap;padding-top:8px;border-top:var(--bw) dashed var(--border)}
+.label{font-size:13px;color:var(--slate)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg .btn[aria-pressed="true"]{background:var(--fog)}
+
+@media (max-width:1023px){
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tab{min-width:0;padding:0 8px}
+}
+@media (max-width:767px){
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tab{font-weight:600;font-size:16px}
+  .rhead h2,.empty h2{font-size:22px}
+  .lead{font-size:16px}
+  .facts{grid-template-columns:1fr}
+  .facts dt{padding:14px 0 0;border-bottom:0}
+  .facts dd{padding:4px 0 14px}
+  .result .actions .btn,.empty .actions .btn{width:100%}
+  .seg .btn{flex:1}
+}
