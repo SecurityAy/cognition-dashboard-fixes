@@ -1,0 +1,46 @@
+/* Overview. Figma: P01 / Overview (6:746). Value and usage sections follow the evidence rules in the file:
+   every figure says whether it is Measured, Estimated or Not measured yet, and sample data is labelled. */
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--card-gap)}
+.metric{display:flex;flex-direction:column;gap:8px}
+.label{font-size:13px;line-height:1.5;color:var(--slate)}
+.num{font:400 38px/1.2 var(--mono);color:var(--paper)}
+
+.value,.chart,.next{display:flex;flex-direction:column;gap:var(--card-gap)}
+.value-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lead{font-size:17px;color:var(--slate)}
+.rows{display:flex;flex-direction:column;border-top:var(--bw) solid var(--border)}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 140px;align-items:center;gap:var(--card-gap);padding:14px 0;border-bottom:var(--bw) solid var(--border)}
+.vname p:first-child{font-size:16px}
+.vnum{font:400 22px/1.2 var(--mono);text-align:right}
+.vnum.none{color:var(--slate)}
+.basis{justify-self:start}
+.basis.measured{background:var(--paper);color:var(--paper-dark);border-color:var(--paper)}
+.basis.unmeasured{border-style:dashed;border-color:var(--slate);background:transparent}
+
+.bars{height:140px;display:grid;grid-template-columns:repeat(30,minmax(0,1fr));align-items:end;gap:4px;border-bottom:var(--bw) solid var(--paper)}
+.bars i{display:block;height:var(--h);min-height:1px;background:var(--paper)}
+.bars i.z{height:1px;background:var(--border)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--slate)}
+
+.activity{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:var(--card-gap);padding:var(--card-gap);background:var(--panel);border:var(--bw) solid var(--border)}
+.who{min-width:0}
+.name{font-size:16px}
+
+@media (max-width:1023px){
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .metrics{grid-template-columns:1fr}
+  .num{font-size:32px}
+  .card h2{font-size:20px}
+  .lead{font-size:16px}
+  .vrow{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:16px 0}
+  .vname{grid-column:1 / -1}
+  .vnum{text-align:left}
+  .basis{justify-self:end}
+  .bars{height:112px;gap:2px}
+  .item{flex-direction:column;align-items:stretch;gap:8px;padding:var(--card-pad)}
+  .name{font-weight:600}
+  .item .btn,.value .actions .btn{width:100%;font-weight:600;font-size:16px}
+}
